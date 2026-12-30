@@ -1,0 +1,68 @@
+/* AMS 全局样式 */
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; padding: 0; }
+body { font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif; background: #f5f7fa; font-size: var(--ams-fs-md); }
+
+/* ===== 字号层级（对标 YiDesk） =====
+ * 正文/表格/表单/按钮/菜单/页签：14px（Element Plus 默认，不额外覆盖）
+ * 卡片与区块标题：15px / 600；小节标题（弹窗内 h4）：14px / 600
+ * 说明、提示、标签、统计标签：12px；次要正文：13px；极小辅助：11px */
+h3 { font-size: var(--ams-fs-lg); font-weight: 600; margin: 0 0 12px; }
+h4 { font-size: var(--ams-fs-md); font-weight: 600; margin: 0 0 8px; }
+.el-table { font-size: var(--ams-fs-md); }
+.el-alert__title { font-size: var(--ams-fs-sub) !important; }
+.el-alert__description { font-size: var(--ams-fs-sm) !important; line-height: 1.6; }
+
+.page-card { background: #fff; border-radius: 8px; padding: 16px 20px; }
+.toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.toolbar .spacer { flex: 1; }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.stat-card { background: #fff; border-radius: 8px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+.stat-card .icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: var(--ams-fs-stat-sm); color: #fff; }
+.stat-card .num { font-size: var(--ams-fs-xl); font-weight: 600; line-height: 1.2; }
+.stat-card .label { font-size: var(--ams-fs-sm); color: #909399; }
+.muted { color: #909399; font-size: var(--ams-fs-sm); }
+
+/* ===== 表格单元格内边距（规范 §11 表格不横向滚动）：12px → 8px，1440 视口下多列表格可完整显示 ===== */
+.el-table .cell { padding: 0 8px; }
+
+/* ===== 表格行内操作列（规范 §3.2）：按钮组必须包 .row-actions，靠右、不换行 ===== */
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ams-gap-xs);
+  flex-wrap: nowrap;
+}
+.row-actions .el-button + .el-button {
+  margin-left: 0;
+}
+
+/* ===== 弹窗三档宽度（规范 §2.3）：用 class 而非各页写 px 值 =====
+ * EP 2.x .el-dialog 宽度由 var(--el-dialog-width) 驱动；el-dialog 上的 class 落在 .el-dialog 本体 */
+.dlg-sm { --el-dialog-width: 480px; }
+.dlg-md { --el-dialog-width: 560px; }
+.dlg-lg { --el-dialog-width: 720px; }
+
+/* ===== 移动端适配（员工端 + 后台通用） ===== */
+@media (max-width: 768px) {
+  .el-dialog { --el-dialog-width: 94% !important; max-width: 94vw !important; margin: 8vh auto !important; }
+  .el-drawer { width: 96% !important; }
+  .el-message-box { width: 90% !important; }
+  .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 12px 14px; }
+  .stat-card .num { font-size: var(--ams-fs-stat-sm); }
+  .todo-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .page-card { padding: 12px; border-radius: 6px; }
+  .toolbar { gap: 8px; }
+  .toolbar .el-input { width: 100% !important; }
+  .el-table { font-size: var(--ams-fs-sm); }
+  /* 输入类控件字号 ≥ 16px：iOS 聚焦时输入框字号 < 16px 会自动放大整页（对标 YiDesk） */
+  input,
+  textarea,
+  select,
+  .el-input__inner,
+  .el-textarea__inner,
+  .el-select__input,
+  .el-date-editor input { font-size: 16px !important; }
+  .el-pagination { justify-content: center !important; flex-wrap: wrap; }
+}

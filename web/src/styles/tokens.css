@@ -1,0 +1,37 @@
+/* AMS 设计 Token（规范 AMS-FRONTEND-DESIGN.md §1）
+ * 通过覆盖 Element Plus 变量实现全局统一；页面样式一律引用 var(--ams-*)，禁止硬编码 */
+:root {
+  /* 主色：沿用 EP 默认蓝，将来换品牌色只改这一处 */
+  --el-color-primary: #409eff;
+
+  /* 文字层级 */
+  --ams-text-1: #303133;   /* 主要 */
+  --ams-text-2: #606266;   /* 次要 */
+  --ams-text-3: #909399;   /* 辅助/说明 */
+  --ams-text-4: #c0c4cc;   /* 占位/禁用 */
+
+  /* 背景与描边 */
+  --ams-bg-page: #f5f7fa;
+  --ams-bg-card: #ffffff;
+  --ams-border: #ebeef5;
+
+  /* 圆角：卡片与弹窗统一 8px，小控件 4px */
+  --ams-radius-lg: 8px;
+  --ams-radius-sm: 4px;
+
+  /* 间距：4 的倍数，只用这四档 */
+  --ams-gap-xs: 4px;
+  --ams-gap-sm: 8px;
+  --ams-gap-md: 14px;
+  --ams-gap-lg: 20px;
+
+  /* 字号：对标 YiDesk（Element Plus 默认 14px 正文 + 12px 说明 + 15px 标题 + 24px 统计值） */
+  --ams-fs-xs: 11px;        /* 极小辅助：消息时间、页脚、打印备注、未读圆点 */
+  --ams-fs-sm: 12px;        /* 说明/提示/标签/统计标签/图表图例 */
+  --ams-fs-sub: 13px;       /* 次要正文、区块小标题、详情次要值 */
+  --ams-fs-md: 14px;        /* 正文/表格/表单/按钮/菜单/页签（EP 默认） */
+  --ams-fs-lg: 15px;        /* 页面顶栏标题/卡片标题/详情标题 */
+  --ams-fs-logo: 16px;      /* 品牌 Logo */
+  --ams-fs-stat-sm: 22px;   /* 次级统计数字、登录品牌标题、统计卡图标 */
+  --ams-fs-xl: 24px;        /* 统计数字（主） */
+}
